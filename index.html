@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuraChat — AI Assistant</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- App Container -->
+  <div class="app-container" id="appContainer">
+
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon"><i class="fa-solid fa-bolt"></i></div>
+          <span class="brand-name">NeuraChat</span>
+        </div>
+        <button class="btn-icon sidebar-close d-lg-none" id="sidebarClose" title="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <button class="new-chat-btn" id="newChatBtn">
+        <i class="fa-solid fa-plus"></i>
+        <span>New conversation</span>
+      </button>
+
+      <div class="sidebar-section-label">Recent</div>
+
+      <div class="chat-history" id="chatHistory">
+        <div class="history-item active">
+          <i class="fa-regular fa-comment"></i>
+          <span>Current chat</span>
+        </div>
+        <div class="history-item">
+          <i class="fa-regular fa-comment"></i>
+          <span>Understanding neural networks</span>
+        </div>
+        <div class="history-item">
+          <i class="fa-regular fa-comment"></i>
+          <span>Python debugging help</span>
+        </div>
+        <div class="history-item">
+          <i class="fa-regular fa-comment"></i>
+          <span>Essay on climate change</span>
+        </div>
+        <div class="history-item">
+          <i class="fa-regular fa-comment"></i>
+          <span>Math problem solving</span>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+          <span id="themeLabel">Light mode</span>
+        </button>
+        <div class="user-profile">
+          <div class="user-avatar">J</div>
+          <div class="user-info">
+            <span class="user-name">Jeevitha</span>
+            <span class="user-plan">Free plan</span>
+          </div>
+          <button class="btn-icon" title="Settings"><i class="fa-solid fa-ellipsis"></i></button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content" id="mainContent">
+
+      <!-- Top Bar -->
+      <header class="topbar">
+        <button class="btn-icon hamburger" id="hamburgerBtn" title="Open menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="model-selector">
+          <i class="fa-solid fa-bolt"></i>
+          <span>NeuraChat 2.0</span>
+          <i class="fa-solid fa-chevron-down fa-xs"></i>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn-icon" title="Share"><i class="fa-solid fa-arrow-up-from-bracket"></i></button>
+          <button class="btn-icon export-btn" id="exportBtn" title="Export chat"><i class="fa-solid fa-download"></i></button>
+        </div>
+      </header>
+
+      <!-- Messages Area -->
+      <section class="messages-area" id="messagesArea">
+
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-inner">
+            <div class="welcome-logo">
+              <div class="logo-ring">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+            </div>
+            <h1 class="welcome-title">What can I help with?</h1>
+            <p class="welcome-subtitle">Ask anything — I think, reason, and create with you.</p>
+
+            <div class="suggestions-grid" id="suggestionsGrid">
+              <div class="suggestion-card" data-prompt="Explain how neural networks learn from data in simple terms">
+                <div class="card-icon"><i class="fa-solid fa-brain"></i></div>
+                <div class="card-body-text">
+                  <div class="card-title">Explain AI concepts</div>
+                  <div class="card-desc">Break down neural networks, transformers, or any AI topic simply</div>
+                </div>
+              </div>
+              <div class="suggestion-card" data-prompt="Write a Python function to sort a list of dictionaries by a specific key">
+                <div class="card-icon"><i class="fa-solid fa-code"></i></div>
+                <div class="card-body-text">
+                  <div class="card-title">Write code</div>
+                  <div class="card-desc">Generate, debug, or explain code in any programming language</div>
+                </div>
+              </div>
+              <div class="suggestion-card" data-prompt="What are the key trends shaping the future of technology in 2025?">
+                <div class="card-icon"><i class="fa-solid fa-globe"></i></div>
+                <div class="card-body-text">
+                  <div class="card-title">Explore ideas</div>
+                  <div class="card-desc">Discuss trends, theories, or brainstorm creative concepts</div>
+                </div>
+              </div>
+              <div class="suggestion-card" data-prompt="Help me write a professional email to request a meeting with a potential client">
+                <div class="card-icon"><i class="fa-solid fa-pen-nib"></i></div>
+                <div class="card-body-text">
+                  <div class="card-title">Help me write</div>
+                  <div class="card-desc">Craft emails, essays, reports, or any kind of writing</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Messages Container -->
+        <div class="messages-container" id="messagesContainer"></div>
+
+        <!-- Typing Indicator -->
+        <div class="typing-indicator" id="typingIndicator" style="display:none;">
+          <div class="message-row ai-row">
+            <div class="avatar ai-avatar"><i class="fa-solid fa-bolt"></i></div>
+            <div class="typing-bubble">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Input Area -->
+      <div class="input-area">
+        <div class="input-container" id="inputContainer">
+          <button class="btn-icon attach-btn" title="Attach file">
+            <i class="fa-solid fa-paperclip"></i>
+          </button>
+          <textarea
+            id="messageInput"
+            class="message-textarea"
+            placeholder="Message NeuraChat..."
+            rows="1"
+            maxlength="4000"
+          ></textarea>
+          <button class="send-btn" id="sendBtn" disabled title="Send message">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+        <p class="input-footer">NeuraChat can make mistakes. Consider checking important information.</p>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="js/chat.js"></script>
+</body>
+</html>
